@@ -1,0 +1,37 @@
+import { Repository } from 'typeorm';
+import { Invoice } from '../entities/invoice.entity';
+import { Receipt } from '../entities/receipt.entity';
+import { Ticket } from '../entities/ticket.entity';
+import { Quote } from '../entities/quote.entity';
+import { PdfGenerationService } from './pdf-generation.service';
+import { NotificationService } from '../services/notification.service';
+import { EnhancedNotificationService } from './enhanced-notification.service';
+import { UserService } from '../../zariya-user-service/src/services/user.service';
+import { InvoiceMonitoringService } from './invoice-monitoring.service';
+import { InvoiceStatus } from '../entities/invoice.entity';
+export declare class InvoiceService {
+    private readonly invoiceRepository;
+    private readonly receiptRepository;
+    private readonly ticketRepository;
+    private readonly quoteRepository;
+    private readonly pdfGenerationService;
+    private readonly notificationService;
+    private readonly enhancedNotificationService;
+    private readonly userService;
+    private readonly monitoringService;
+    private readonly logger;
+    constructor(invoiceRepository: Repository<Invoice>, receiptRepository: Repository<Receipt>, ticketRepository: Repository<Ticket>, quoteRepository: Repository<Quote>, pdfGenerationService: PdfGenerationService, notificationService: NotificationService, enhancedNotificationService: EnhancedNotificationService, userService: UserService, monitoringService: InvoiceMonitoringService);
+    generateInvoiceForCompletedTicket(ticketId: string): Promise<Invoice>;
+    getInvoiceById(id: string): Promise<Invoice>;
+    getInvoicesByUser(userId: string, role: string): Promise<Invoice[]>;
+    updateInvoiceStatus(id: string, status: InvoiceStatus, notes?: string): Promise<Invoice>;
+    createReceipt(invoiceId: string, paymentMethod: string, transactionId?: string, notes?: string): Promise<Receipt>;
+    getReceiptById(id: string): Promise<Receipt>;
+    getInvoicePdfUrl(id: string): Promise<string>;
+    getReceiptPdfUrl(id: string): Promise<string>;
+    private generateInvoiceNumber;
+    private generateReceiptNumber;
+    private calculateDueDate;
+    private sendInvoiceEmail;
+    private notifySupervisorInvoicePaid;
+}

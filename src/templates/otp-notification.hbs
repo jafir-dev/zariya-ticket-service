@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zariya - OTP for Ticket Completion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #4F46E5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .content {
+            background-color: #f9fafb;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .otp-code {
+            background-color: #EFF6FF;
+            border: 2px solid #3B82F6;
+            color: #1E40AF;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            letter-spacing: 3px;
+        }
+        .ticket-info {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #e5e7eb;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #6b7280;
+        }
+        .warning {
+            background-color: #FEF3C7;
+            border: 1px solid #FCD34D;
+            color: #92400E;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Zariya Facility Management</h1>
+        <p>Ticket Completion Verification</p>
+    </div>
+
+    <div class="content">
+        <p>Dear {{tenantName}},</p>
+
+        <p>The technician assigned to your ticket has completed the work and requires your verification to confirm satisfaction.</p>
+
+        <p>Please provide the following One-Time Password (OTP) to the technician:</p>
+
+        <div class="otp-code">
+            {{otp}}
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Security Notice:</strong><br>
+            • This OTP expires in 15 minutes<br>
+            • Never share this code with anyone except the assigned technician<br>
+            • This code can only be used once
+        </div>
+
+        <div class="ticket-info">
+            <h3>Ticket Details</h3>
+            <div class="info-row">
+                <span class="info-label">Ticket ID:</span>
+                <span>{{ticketId}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Issue:</span>
+                <span>{{ticketTitle}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Property:</span>
+                <span>{{propertyName}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Technician:</span>
+                <span>{{technicianName}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">OTP Expires:</span>
+                <span>{{expiresAt}}</span>
+            </div>
+        </div>
+
+        <p>If you did not request this verification or have any concerns about the work completed, please contact our support team immediately.</p>
+
+        <div class="footer">
+            <p>This is an automated message from Zariya Facility Management.</p>
+            <p>© 2025 Zariya. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
